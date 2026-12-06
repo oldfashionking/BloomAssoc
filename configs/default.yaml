@@ -1,0 +1,36 @@
+# Default configuration of BloomAssoc (Section VI-A)
+
+network:
+  host: "0.0.0.0"
+  sniffer_ports: [8001, 8002, 8003, 8004, 8005]
+
+frame_buffering:
+  m: 10000          # Time-out Bloom filter array size
+  k: 2              # Number of independent XXH3-64 hash mappings
+  hash_function: "xxh3_64"
+  delta_t0_sec: 2.0 # Initial adaptive buffering window Delta_T0 (s)
+  history_n: 20     # Recent duplicate-arrival spans used to update Delta_T
+  eta: 1.5          # Adaptive buffering scaling factor
+
+ie_selection:
+  stability_threshold_rj: 0.05      # R_j < 0.05
+  discriminability_threshold_gj: 0.05 # G_j > 0.05
+  retained_fields:
+    - Supported Rates
+    - HT Capabilities
+    - Extended Capabilities
+    - VHT Capabilities
+    - HE Capabilities
+    - Vendor Specific
+
+frame_association:
+  input_dim: 87
+  hidden_dim: 256
+  contrastive_margin_gamma: 6.0
+  association_threshold_theta: 0.5
+  pretrained_model: "pretrained/siamese_model.pth"
+
+dataset:
+  name: "WiProbe36"
+  features_csv: "data/WiProbe36/wiprobe36_features.csv"
+  pcap_dir: "data/WiProbe36/pcap"
